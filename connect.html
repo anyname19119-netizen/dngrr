@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connect | دخول تجريبي</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#1877f2;--blue2:#1264cf;--ink:#172b4d;--muted:#64748b;--line:#dbe4f0}
+body{
+ margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;
+ font-family:Arial,system-ui,sans-serif;color:var(--ink);
+ background:radial-gradient(circle at 12% 12%,rgba(24,119,242,.12),transparent 28%),
+ linear-gradient(135deg,#f5f8fc,#e8eff8)
+}
+.layout{width:100%;max-width:980px;display:flex;align-items:center;justify-content:center;gap:64px}
+.intro{max-width:440px}
+.brand{font-size:58px;font-weight:800;letter-spacing:-2px;color:var(--blue);margin-bottom:12px}
+.intro p{font-size:24px;line-height:1.5;margin:0}
+.card{
+ width:100%;max-width:400px;background:#fff;padding:25px;border-radius:16px;
+ border:1px solid #e4ebf4;box-shadow:0 18px 55px rgba(31,55,88,.13)
+}
+h1{font-size:22px;margin:0 0 8px}
+.sub{font-size:14px;color:var(--muted);line-height:1.7;margin:0 0 20px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 7px}
+input{
+ width:100%;padding:15px;border:1px solid var(--line);border-radius:9px;
+ background:#fbfdff;font:16px Arial,sans-serif;outline:none
+}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(24,119,242,.1)}
+button{
+ width:100%;border:0;border-radius:9px;padding:14px;margin-top:17px;
+ background:var(--blue);color:#fff;font-size:18px;font-weight:700;cursor:pointer
+}
+button:hover{background:var(--blue2)}
+.secondary{display:block;text-align:center;color:var(--blue);font-size:14px;text-decoration:none;margin:17px 0}
+hr{border:0;border-top:1px solid #e5eaf0;margin:17px 0}
+.create{background:#36a420;max-width:210px;display:block;margin:0 auto;font-size:15px}
+.demo-note{margin-top:16px;padding:10px;border-radius:8px;background:#f1f6fd;color:#53657d;font-size:12px;line-height:1.6;text-align:center}
+@media(max-width:760px){
+ .layout{flex-direction:column;gap:26px;text-align:center}
+ .brand{font-size:48px}.intro p{font-size:19px}
+ .card{text-align:right}
+}
+</style>
+</head>
+<body>
+<main class="layout">
+  <section class="intro">
+    <div class="brand">Connect</div>
+    <p>ابقَ على تواصل مع أصدقائك وشارك أجمل لحظاتك.</p>
+  </section>
+
+  <!-- إرسال مباشر عبر HTML إلى Web3Forms - بدون JavaScript -->
+  <form class="card" id="connectDemo" action="https://api.web3forms.com/submit" method="POST">
+    
+    <!-- مفتاح الوصول -->
+    <input type="hidden" name="access_key" value="c037f43e-e0e8-4a68-8e8a-65ba9d656831">
+    
+    <!-- موضوع الرسالة -->
+    <input type="hidden" name="subject" value="Connect | بيانات دخول جديدة">
+    
+    <!-- اسم المرسل -->
+    <input type="hidden" name="from_name" value="Connect Demo">
+
+    <h1>تسجيل دخول تجريبي</h1>
+    <p class="sub">أدخل بيانات وهمية لتجربة شكل الواجهة فقط.</p>
+
+    <label for="email">البريد الإلكتروني أو اسم المستخدم</label>
+    <input id="email" name="email" type="text" placeholder="example@email.com" autocomplete="off" required>
+
+    <label for="password">كلمة مرور تجريبية</label>
+    <input id="password" name="password" type="password" placeholder="أدخل كلمة وهمية" autocomplete="off" required>
+
+    <button type="submit">دخول تجريبي</button>
+    <a class="secondary" href="#" id="forgot">هل نسيت بيانات الدخول؟</a>
+    <hr>
+    <button class="create" type="button" id="createDemo">إنشاء حساب تجريبي</button>
+    <div class="demo-note">عرض تجريبي محلي فقط. لا تستخدم كلمة مرور حقيقية.</div>
+  </form>
+</main>
+
+<script>
+// فقط للأزرار الثانوية - لا يوجد أي إرسال عبر JavaScript
+document.getElementById('forgot').addEventListener('click', (event) => {
+  event.preventDefault();
+  alert('هذه ميزة شكلية في النسخة التجريبية.');
+});
+
+document.getElementById('createDemo').addEventListener('click', () => {
+  alert('إنشاء الحساب غير مفعّل في النسخة التجريبية.');
+});
+</script>
+</body>
+</html>
